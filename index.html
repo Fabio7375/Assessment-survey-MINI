@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment MINI v4.0 — Studio BDZ (per micro imprese)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nv:#0f1f3d;--gd:#b8973a;--gd2:#d4af6b;--gd3:#f5edd8;
+  --wh:#fff;--g50:#f8f9fc;--g100:#f1f3f8;--g200:#e5e7eb;
+  --g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g700:#374151;--g900:#111827;
+  --ok:#10b981;--warn:#f59e0b;--err:#ef4444;
+  --ok-bg:#ecfdf5;--warn-bg:#fffbeb;--err-bg:#fef2f2;
+  --r:10px;--sh:0 2px 12px rgba(15,31,61,.08);--tr:.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--g50);color:var(--g900);min-height:100vh}
+
+.hdr{background:var(--nv);padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.hdr-logo{background:rgba(184,151,58,.2);color:var(--gd);font-weight:700;font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid rgba(184,151,58,.3);letter-spacing:.5px;white-space:nowrap}
+.hdr-title{color:var(--wh);font-weight:600;font-size:14px;flex:1}
+.hdr-step{color:var(--gd2);font-size:12px;font-weight:500;white-space:nowrap}
+.hdr-mini-tag{background:var(--gd);color:var(--nv);font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.5px}
+
+.progress-wrap{background:var(--nv);padding:0 20px 14px}
+.progress-bar{height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gd);border-radius:4px;transition:width .5s ease;width:0%}
+.progress-steps{display:flex;justify-content:space-between;margin-top:8px}
+.ps{font-size:9.5px;color:rgba(255,255,255,.4);cursor:pointer;transition:var(--tr);display:flex;flex-direction:column;align-items:center;gap:3px}
+.ps.done{color:var(--ok)}.ps.active{color:var(--gd2);font-weight:600}
+.ps-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.ps.done .ps-dot{background:var(--ok)}.ps.active .ps-dot{background:var(--gd)}
+
+#screen-intro{padding:32px 20px;max-width:600px;margin:0 auto}
+.intro-card{background:var(--wh);border-radius:14px;padding:32px;border:1px solid var(--g200);box-shadow:var(--sh);text-align:center}
+.intro-logo{width:64px;height:64px;background:var(--nv);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px}
+.intro-title{font-size:22px;font-weight:700;color:var(--nv);margin-bottom:6px}
+.intro-mini-pill{display:inline-block;background:var(--gd);color:var(--nv);font-size:11px;font-weight:800;padding:3px 10px;border-radius:14px;margin-bottom:14px;letter-spacing:.5px}
+.intro-sub{font-size:14px;color:var(--g500);line-height:1.6;margin-bottom:24px}
+.intro-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;text-align:left}
+.feat{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--g50);border-radius:8px;border:1px solid var(--g200)}
+.feat-ico{font-size:18px;flex-shrink:0}
+.feat-txt{font-size:12px;color:var(--g700)}
+.feat-txt strong{display:block;font-size:12.5px;color:var(--nv)}
+.codice-wrap{background:var(--gd3);border:1px solid rgba(184,151,58,.3);border-radius:10px;padding:16px;margin-bottom:24px;text-align:left}
+.codice-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gd);margin-bottom:6px}
+.codice-input{width:100%;padding:10px 12px;border:1.5px solid rgba(184,151,58,.4);border-radius:8px;font-family:inherit;font-size:15px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--nv);background:var(--wh);outline:none}
+.codice-input:focus{border-color:var(--gd);box-shadow:0 0 0 3px rgba(184,151,58,.15)}
+.codice-hint{font-size:11px;color:var(--g500);margin-top:5px}
+
+.screen{display:none;padding:20px;max-width:680px;margin:0 auto}
+.screen.active{display:block;animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-hdr{margin-bottom:18px}
+.sec-tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--gd);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.sec-tag::before{content:'';display:inline-block;width:18px;height:2px;background:var(--gd)}
+.sec-title{font-size:20px;font-weight:700;color:var(--nv);margin-bottom:4px}
+.sec-desc{font-size:13px;color:var(--g500);line-height:1.5}
+
+.card{background:var(--wh);border-radius:var(--r);padding:18px;margin-bottom:14px;border:1px solid var(--g200);box-shadow:var(--sh)}
+.ct{font-size:13px;font-weight:700;color:var(--nv);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.ct .ico{color:var(--gd)}
+
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fg label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--g500)}
+input[type=text],input[type=number],input[type=email],select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--g200);border-radius:8px;font-family:inherit;font-size:13.5px;color:var(--g900);background:var(--wh);transition:var(--tr);outline:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--nv);box-shadow:0 0 0 3px rgba(15,31,61,.07)}
+textarea{resize:vertical;min-height:60px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+
+/* LEVEL OPT — UX REFACTORED */
+.level-q{margin-bottom:10px;padding:12px 14px;border:1.5px solid var(--g200);border-radius:8px;background:var(--wh)}
+.level-q.answered{border-color:rgba(16,185,129,.35);background:rgba(16,185,129,.02)}
+.level-q.missing,.ind-card.missing{border:2px solid #dc2626!important;background:#fef2f2!important;animation:wiggle .5s ease}
+.fg.missing input,.fg.missing select,.fg.missing textarea{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
+.ind-val-row.missing input,.ind-val-row.missing select{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.15)!important}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.level-q-num{font-size:10px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.level-q-txt{font-size:14px;color:var(--g700);margin-bottom:10px;font-weight:500;line-height:1.45}
+
+.level-opts{display:flex;flex-direction:column;gap:8px}
+.level-opt{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;border:2px solid var(--g200);cursor:pointer;font-size:13.5px;color:var(--g700);transition:all .18s ease;user-select:none;background:var(--wh);position:relative;line-height:1.45}
+.level-opt:hover{border-color:var(--nv);background:var(--g50);transform:translateX(2px);box-shadow:0 2px 8px rgba(15,31,61,.08)}
+.level-opt input{display:none}
+.lo-badge{min-width:30px;height:30px;border-radius:50%;border:2.5px solid var(--g300);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--g500);flex-shrink:0;transition:all .18s ease;background:var(--wh)}
+.level-opt:hover .lo-badge{border-color:var(--nv);color:var(--nv)}
+.level-opt.sel-0,.level-opt.sel-1,.level-opt.sel-2,.level-opt.sel-3{font-weight:600;color:#111827;border-width:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 4px 12px rgba(0,0,0,.08);transform:none;padding-right:38px}
+.level-opt.sel-0::after,.level-opt.sel-1::after,.level-opt.sel-2::after,.level-opt.sel-3::after{content:'✓';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:900}
+.level-opt.sel-0{background:#fee2e2;border-color:#dc2626}
+.level-opt.sel-0 .lo-badge{background:#dc2626;border-color:#dc2626;color:#fff}
+.level-opt.sel-0::after{color:#dc2626}
+.level-opt.sel-1{background:#fef3c7;border-color:#d97706}
+.level-opt.sel-1 .lo-badge{background:#d97706;border-color:#d97706;color:#fff}
+.level-opt.sel-1::after{color:#d97706}
+.level-opt.sel-2{background:#d1fae5;border-color:#059669}
+.level-opt.sel-2 .lo-badge{background:#059669;border-color:#059669;color:#fff}
+.level-opt.sel-2::after{color:#059669}
+.level-opt.sel-3{background:#cffafe;border-color:#0891b2}
+.level-opt.sel-3 .lo-badge{background:#0891b2;border-color:#0891b2;color:#fff}
+.level-opt.sel-3::after{color:#0891b2}
+
+/* GLOSSARIO collapsible */
+.gloss-box{border:1.5px solid #b8973a;background:#fffbeb;border-radius:10px;margin-bottom:16px;overflow:hidden}
+.gloss-hdr{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;user-select:none;font-size:13px;font-weight:600;color:#78350f}
+.gloss-hdr .g-arr{margin-left:auto;font-size:11px;transition:transform .2s}
+.gloss-hdr.open .g-arr{transform:rotate(180deg)}
+.gloss-body{padding:0 14px 14px;font-size:12px;line-height:1.65;display:none;color:#451a03}
+.gloss-body.show{display:block}
+.gloss-body dt{font-weight:700;color:#92400e;margin-top:8px;font-size:12px}
+.gloss-body dd{margin:2px 0 0 0;color:#78350f}
+.gloss-body dt:first-child{margin-top:0}
+
+/* INDICATORI KPI */
+.ind-card{background:var(--wh);border-radius:12px;border:1.5px solid var(--g200);padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.ind-card-hdr{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ind-ico{font-size:28px;flex-shrink:0}
+.ind-name{font-size:15px;font-weight:700;color:var(--nv);margin-bottom:2px}
+.ind-formula{font-size:11.5px;color:var(--g500);font-style:italic}
+.ind-why{background:var(--g50);border-left:3px solid var(--gd);border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:var(--g700);line-height:1.6}
+.ind-knowl{margin-bottom:14px}
+.ind-knowl-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--g500);margin-bottom:8px}
+.ind-val-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ind-val-row label{font-size:12.5px;color:var(--g700);font-weight:600;min-width:170px;flex-shrink:0}
+.ind-val-row input[type=number]{width:110px;text-align:right;padding:8px 10px}
+.ind-val-row .unit{font-size:13px;color:var(--g500);white-space:nowrap}
+.ind-val-row select{width:auto;min-width:170px}
+.semaforo{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1.5px solid transparent;transition:all .3s}
+.sem-green{background:var(--ok-bg);border-color:#86efac;color:#065f46}
+.sem-yellow{background:var(--warn-bg);border-color:#fcd34d;color:#92400e}
+.sem-red{background:var(--err-bg);border-color:#fca5a5;color:#991b1b}
+.sem-neutral{background:var(--g100);border-color:var(--g300);color:var(--g500)}
+.sem-dot{width:10px;height:10px;border-radius:50%}
+.sem-green .sem-dot{background:var(--ok)}.sem-yellow .sem-dot{background:var(--warn)}
+.sem-red .sem-dot{background:var(--err)}.sem-neutral .sem-dot{background:var(--g400)}
+.ind-soglie{font-size:11.5px;color:var(--g500);margin-top:8px;line-height:1.6}
+.ind-soglie .sg{font-weight:600}
+.ind-sep{border:none;border-top:1px solid var(--g100);margin:14px 0}
+
+/* SEGNALI CCII */
+.ccii-signal{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid var(--g200);border-radius:10px;margin-bottom:10px;background:var(--wh);transition:var(--tr)}
+.ccii-signal.act-yes{border-color:#fca5a5;background:#fef2f2}
+.ccii-signal.act-no{border-color:#86efac;background:#ecfdf5}
+.ccii-signal.act-partial{border-color:#fcd34d;background:#fffbeb}
+.ccii-num{width:30px;height:30px;border-radius:8px;background:var(--nv);color:var(--gd);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ccii-info{flex:1}
+.ccii-q{font-size:12.5px;color:var(--g700);font-weight:600;margin-bottom:3px}
+.ccii-soglia{font-size:11px;color:var(--g500);margin-bottom:8px;font-style:italic}
+.ccii-opts{display:flex;gap:6px;flex-wrap:wrap}
+.ccii-opt{padding:6px 12px;border-radius:18px;border:1.5px solid var(--g200);font-size:11.5px;cursor:pointer;font-weight:500;color:var(--g500);transition:var(--tr);background:var(--wh)}
+.ccii-opt:hover{border-color:var(--nv)}
+.ccii-opt.sel-yes{background:#fef2f2;border-color:#dc2626;color:#991b1b;font-weight:700}
+.ccii-opt.sel-partial{background:#fffbeb;border-color:#d97706;color:#92400e;font-weight:700}
+.ccii-opt.sel-no{background:#ecfdf5;border-color:#16a34a;color:#065f46;font-weight:700}
+
+.nav-btns{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--g200);flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:10px;border:none;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn-p{background:var(--nv);color:#fff;flex:1}.btn-p:hover{background:#162945}.btn-p:active{transform:scale(.98)}
+.btn-o{background:var(--wh);color:var(--nv);border:1.5px solid var(--g200)}.btn-o:hover{border-color:var(--nv)}
+.btn-send{background:var(--gd);color:#fff;flex:1;font-size:15px;padding:14px 24px}.btn-send:hover{background:var(--gd2)}
+
+#screen-thanks{display:none;padding:32px 20px;max-width:600px;margin:0 auto}
+.thanks-card{background:var(--wh);border-radius:14px;padding:36px;border:1px solid var(--g200);box-shadow:var(--sh);text-align:center}
+.thanks-ico{font-size:52px;margin-bottom:16px}
+.thanks-title{font-size:22px;font-weight:700;color:var(--nv);margin-bottom:10px}
+.thanks-sub{font-size:14px;color:var(--g500);line-height:1.6;margin-bottom:20px}
+.thanks-code{background:var(--gd3);border:1px solid rgba(184,151,58,.3);border-radius:8px;padding:14px;margin-bottom:20px}
+.thanks-code-lbl{font-size:11px;color:var(--gd);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.thanks-code-val{font-size:24px;font-weight:700;color:var(--nv);letter-spacing:4px}
+
+#send-overlay{display:none;position:fixed;inset:0;background:rgba(15,31,61,.85);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.send-spinner{width:48px;height:48px;border:4px solid rgba(184,151,58,.3);border-top-color:var(--gd);border-radius:50%;animation:spin .8s linear infinite}
+.send-lbl{color:var(--wh);font-size:14px;font-weight:500}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast-msg{padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:slideUp .25s ease}
+.toast-ok{background:var(--ok)}.toast-err{background:var(--err)}.toast-info{background:var(--nv)}
+@keyframes slideUp{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">BDZ</div>
+  <div class="hdr-title">Assessment <span class="hdr-mini-tag">MINI</span> Adeguatezza</div>
+  <div class="hdr-step" id="hdr-step">Benvenuto</div>
+</div>
+
+<div class="progress-wrap" id="progress-wrap" style="display:none">
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  <div class="progress-steps">
+    <div class="ps active" id="ps-s1"><div class="ps-dot"></div>Anagrafica</div>
+    <div class="ps" id="ps-s2"><div class="ps-dot"></div>Organiz.</div>
+    <div class="ps" id="ps-s3"><div class="ps-dot"></div>Amminist.</div>
+    <div class="ps" id="ps-s4"><div class="ps-dot"></div>Contabile</div>
+    <div class="ps" id="ps-s5"><div class="ps-dot"></div>Strategia</div>
+    <div class="ps" id="ps-s6"><div class="ps-dot"></div>Clima</div>
+    <div class="ps" id="ps-s7"><div class="ps-dot"></div>ESG</div>
+    <div class="ps" id="ps-s8"><div class="ps-dot"></div>Indicatori</div>
+    <div class="ps" id="ps-s9"><div class="ps-dot"></div>Segnali</div>
+    <div class="ps" id="ps-send"><div class="ps-dot"></div>Invio</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div id="screen-intro">
+  <div class="intro-card">
+    <div class="intro-logo">🏛️</div>
+    <div class="intro-title">Assessment Adeguatezza</div>
+    <div class="intro-mini-pill">VERSIONE MINI · per micro imprese</div>
+    <div class="intro-sub">Versione semplificata del questionario di adeguatezza assetti (art. 2086 c.c. e CCII), pensata per <strong>micro imprese</strong> con squadra ridotta e contabilità affidata al commercialista.<br>Richiede <strong>10–12 minuti</strong>.</div>
+
+    <div id="draft-banner" style="display:none;background:#fef3c7;border:1.5px solid #fcd34d;border-radius:12px;padding:14px 16px;margin-bottom:20px;text-align:left">
+      <div style="font-size:13.5px;font-weight:700;color:#92400e;margin-bottom:6px">📝 Bozza in corso trovata</div>
+      <div id="draft-banner-info" style="font-size:12.5px;color:#78350f;margin-bottom:12px;line-height:1.55"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" style="background:#92400e;color:#fff;flex:1;font-size:13px;padding:10px 14px;border:none;border-radius:8px;font-weight:600;cursor:pointer" onclick="continueDraft()">▶ Continua bozza</button>
+        <button class="btn" style="background:#fff;color:#92400e;border:1.5px solid #92400e;flex:1;font-size:13px;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer" onclick="discardDraft()">🆕 Inizia nuovo</button>
+      </div>
+    </div>
+
+    <div class="intro-features">
+      <div class="feat"><div class="feat-ico">📋</div><div class="feat-txt"><strong>26 domande mirate</strong>solo le essenziali per micro imprese</div></div>
+      <div class="feat"><div class="feat-ico">🎯</div><div class="feat-txt"><strong>Strategia integrale</strong>perché conta anche per voi</div></div>
+      <div class="feat"><div class="feat-ico">💰</div><div class="feat-txt"><strong>4 KPI essenziali</strong>MC%, MASA, DSO, Current Ratio</div></div>
+      <div class="feat"><div class="feat-ico">🚨</div><div class="feat-txt"><strong>Segnali CCII</strong>obbligatori per legge</div></div>
+    </div>
+
+    <div class="codice-wrap">
+      <div class="codice-lbl">Codice Cliente (fornito da Studio BDZ)</div>
+      <input class="codice-input" id="codice-input" type="text" maxlength="12" placeholder="es. BDZ00001" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <div class="codice-hint">Se non hai un codice, lascia vuoto — verrà generato automaticamente.</div>
+    </div>
+
+    <button class="btn btn-p" style="width:100%;font-size:15px;padding:14px" onclick="startSurvey()">Inizia il questionario →</button>
+    <div style="margin-top:14px;font-size:11.5px;color:var(--g400)">Studio Associato Basso De Bortoli Zambelli · Verona · www.bdzassociati.it</div>
+  </div>
+</div>
+
+<!-- S1: ANAGRAFICA -->
+<div class="screen" id="screen-s1">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 1 di 9</div>
+    <div class="sec-title">Anagrafica</div>
+    <div class="sec-desc">Pochi dati per identificare la tua azienda.</div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="ico">🏢</span> La tua impresa</div>
+    <div class="grid2">
+      <div class="fg"><label>Nome / Ragione sociale *</label><input type="text" id="az-nome" placeholder="es. Rossi Mario SAS" oninput="D.anagrafica.nome=this.value;autoSave()"></div>
+      <div class="fg"><label>Email aziendale</label><input type="email" id="az-email" placeholder="info@..." oninput="D.anagrafica.email=this.value;autoSave()"></div>
+      <div class="fg"><label>Settore (ATECO se lo conosci)</label><input type="text" id="az-ateco1" placeholder="es. costruzioni, ristorante, e-commerce..." oninput="D.anagrafica.ateco1=this.value;autoSave()"></div>
+      <div class="fg"><label>Forma giuridica</label>
+        <select id="az-forma" onchange="D.anagrafica.formaGiuridica=this.value;autoSave()">
+          <option value="">Seleziona...</option>
+          <option>Ditta individuale</option>
+          <option>SAS / SNC</option>
+          <option>SRL semplificata (SRLS)</option>
+          <option>SRL</option>
+          <option>Cooperativa</option>
+          <option>Altro</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label>Fatturato indicativo (€)</label>
+        <select id="az-fatturato" onchange="D.anagrafica.fatturatoRange=this.value;autoSave()">
+          <option value="">Seleziona...</option>
+          <option>fino a 100.000</option>
+          <option>100.000 – 500.000</option>
+          <option>500.000 – 1.000.000</option>
+          <option>1.000.000 – 2.000.000</option>
+          <option>oltre 2.000.000</option>
+        </select>
+      </div>
+      <div class="fg"><label>Numero dipendenti (incluso titolare)</label>
+        <select id="az-dipendenti" onchange="D.anagrafica.numDipendenti=this.value;autoSave()">
+          <option value="">Seleziona...</option>
+          <option>solo titolare</option>
+          <option>2-3</option>
+          <option>4-5</option>
+          <option>6-10</option>
+          <option>11-15</option>
+          <option>oltre 15</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Contabilità</label>
+      <select id="az-contabilita" onchange="D.anagrafica.contabilita=this.value;autoSave()">
+        <option value="">Seleziona...</option>
+        <option>Tenuta dal commercialista (esterna)</option>
+        <option>Interna semplice (Excel/registro)</option>
+        <option>Interna con software gestionale</option>
+        <option>Mista (dati interni + revisione commercialista)</option>
+      </select>
+    </div>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-p" onclick="next('s1','s2')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S2: ORG-MINI (3 domande) -->
+<div class="screen" id="screen-s2">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 2 di 9</div>
+    <div class="sec-title">Organizzazione</div>
+    <div class="sec-desc">Come è organizzata la tua squadra.</div>
+  </div>
+
+  <div class="gloss-box">
+    <div class="gloss-hdr" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
+      <span style="font-size:18px">💡</span>
+      <span>Glossario rapido</span>
+      <span class="g-arr">▼</span>
+    </div>
+    <div class="gloss-body">
+      <dl>
+        <dt>📝 Organigramma anche informale</dt>
+        <dd>Anche un foglio scritto a mano o un'email che dice chi fa cosa va bene. Non serve un software, basta che esista.</dd>
+        <dt>🔄 Sostituto del titolare</dt>
+        <dd>Se sei in ferie o in ospedale per 2 settimane, c'è qualcuno che può prendere decisioni urgenti?</dd>
+        <dt>📋 Procedura scritta</dt>
+        <dd>Un foglio con scritto: "per fare X si fa così, in questo ordine, da chi". Anche 5 righe vanno bene.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card"><div class="ct"><span class="ico">👥</span> Ruoli e organizzazione</div><div id="q-s2"></div></div>
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s1')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s2','s3')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S3: AMM-MINI (3 domande) -->
+<div class="screen" id="screen-s3">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 3 di 9</div>
+    <div class="sec-title">Gestione amministrativa</div>
+    <div class="sec-desc">Pianificazione, cassa, report dal commercialista.</div>
+  </div>
+
+  <div class="gloss-box">
+    <div class="gloss-hdr" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
+      <span style="font-size:18px">💡</span>
+      <span>Glossario rapido</span>
+      <span class="g-arr">▼</span>
+    </div>
+    <div class="gloss-body">
+      <dl>
+        <dt>💰 Budget anche semplice</dt>
+        <dd>Un foglio Excel con previsioni di ricavi e costi per i prossimi 12 mesi. Anche solo per macro voci. <strong>Richiesto da art. 3 CCII anche per micro.</strong></dd>
+        <dt>💸 Previsione di cassa a 3 mesi</dt>
+        <dd>Sapere oggi quanti soldi avrai in banca tra 3 mesi (tenendo conto di incassi + scadenze fornitori, F24, banca, paghe).</dd>
+        <dt>📊 Report dal commercialista</dt>
+        <dd>Bilancio infrannuale o situazione contabile (CE+SP) ricevuti almeno ogni 3-6 mesi, non solo a fine anno.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card"><div class="ct"><span class="ico">📋</span> Pianificazione e cassa</div><div id="q-s3"></div></div>
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s2')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s3','s4')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S4: CONT-MINI (3 domande) -->
+<div class="screen" id="screen-s4">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 4 di 9</div>
+    <div class="sec-title">Contabilità</div>
+    <div class="sec-desc">Come è gestita la contabilità (anche se affidata al commercialista).</div>
+  </div>
+
+  <div class="gloss-box">
+    <div class="gloss-hdr" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
+      <span style="font-size:18px">💡</span>
+      <span>Glossario rapido</span>
+      <span class="g-arr">▼</span>
+    </div>
+    <div class="gloss-body">
+      <dl>
+        <dt>📩 Invio documenti al commercialista</dt>
+        <dd>"In automatico" significa via SDI (fatturazione elettronica) o estratti conto bancari scaricati direttamente. "Manuale" = scansione email o fisicamente.</dd>
+        <dt>📅 Situazione contabile infrannuale</dt>
+        <dd>Conto Economico + Stato Patrimoniale prodotti almeno trimestralmente, non solo a fine anno. <strong>Richiesto da CCII per verifica continuità.</strong></dd>
+        <dt>📐 Situazione patrimoniale</dt>
+        <dd>Stato Patrimoniale aggiornato per sapere il valore reale di Attivo / Passivo / Patrimonio Netto in qualsiasi momento.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card"><div class="ct"><span class="ico">📒</span> Tenuta contabile</div><div id="q-s4"></div></div>
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s3')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s4','s5')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S5: STRATEGIA (4 domande, INVARIATA) -->
+<div class="screen" id="screen-s5">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 5 di 9 — IMPORTANTE per micro imprese</div>
+    <div class="sec-title">Strategia</div>
+    <div class="sec-desc">Le 4 domande chiave: anche le micro hanno bisogno di una direzione.</div>
+  </div>
+  <div class="card" style="border-left:4px solid #4f46e5">
+    <div style="background:#eef2ff;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:#3730a3">
+      🎯 <strong>Perché queste domande contano anche per micro imprese?</strong> "Andare avanti senza meta" è il motivo principale per cui le micro imprese chiudono. Non servono PowerPoint da 50 pagine — basta sapere dove si vuole arrivare e come.
+    </div>
+
+    <div class="gloss-box">
+      <div class="gloss-hdr" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
+        <span style="font-size:18px">💡</span>
+        <span>Glossario strategia per micro</span>
+        <span class="g-arr">▼</span>
+      </div>
+      <div class="gloss-body">
+        <dl>
+          <dt>🎯 Vision e Mission</dt>
+          <dd><strong>Mission</strong>: cosa fai oggi e per chi. <strong>Vision</strong>: dove vuoi essere tra 3-5 anni. Anche scritto a mano va bene.</dd>
+          <dt>📋 Piano strategico anche minimale</dt>
+          <dd>Un foglio con: 3-5 obiettivi misurabili (es. "aumentare clienti del 20%", "aprire nuovo punto vendita entro X"), scadenze, chi se ne occupa.</dd>
+          <dt>🔍 Analisi mercato/concorrenti</dt>
+          <dd>Sai chi sono i tuoi 3 principali concorrenti? Cosa fanno meglio/peggio di te? Anche solo un'analisi a memoria su carta va bene.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div id="q-s5"></div>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s4')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s5','s6')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S6: CLIMA SCREENING (1 domanda) -->
+<div class="screen" id="screen-s6">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 6 di 9</div>
+    <div class="sec-title">Clima — screening rapido</div>
+    <div class="sec-desc">Una sola domanda sul rapporto con i tuoi collaboratori.</div>
+  </div>
+  <div class="card" style="border-left:4px solid #16a34a">
+    <div style="background:#f0fdf4;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:#166534">
+      😊 <strong>Perché lo chiediamo?</strong> Se hai 2-10 dipendenti, il loro umore impatta direttamente su cosa producono. Non serve una survey complessa, basta sapere se ascolti o no.
+    </div>
+    <div id="q-s6"></div>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s5')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s6','s7')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S7: ESG SCREENING (1 domanda) -->
+<div class="screen" id="screen-s7">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 7 di 9</div>
+    <div class="sec-title">Sostenibilità — screening</div>
+    <div class="sec-desc">Una domanda per capire se la sostenibilità è già un tema per te.</div>
+  </div>
+  <div class="card" style="border-left:4px solid #d97706">
+    <div style="background:#fefce8;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:#92400e">
+      🌿 <strong>Perché lo chiediamo?</strong> Sempre più clienti grandi (e banche per finanziamenti) chiedono dati ESG anche ai fornitori micro. Vediamo se è già un tema per voi.
+    </div>
+    <div id="q-s7"></div>
+  </div>
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s6')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s7','s8')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S8: 4 KPI ESSENZIALI -->
+<div class="screen" id="screen-s8">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 8 di 9 — IMPORTANTE</div>
+    <div class="sec-title">Indicatori finanziari essenziali</div>
+    <div class="sec-desc">4 indicatori che tutti gli imprenditori dovrebbero conoscere — anche le micro.</div>
+  </div>
+
+  <div class="gloss-box" style="margin-bottom:16px">
+    <div class="gloss-hdr" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('show')">
+      <span style="font-size:18px">📊</span>
+      <span>Perché solo questi 4 indicatori?</span>
+      <span class="g-arr">▼</span>
+    </div>
+    <div class="gloss-body">
+      <p>Questi 4 indicatori sono i più diagnostici per la <strong>continuità aziendale ex art. 3 CCII</strong>:</p>
+      <dl>
+        <dt>💰 MC% (Margine di Contribuzione)</dt>
+        <dd>Quanto fatturato ti rimane dopo i costi variabili. Ti dice se vendi a un prezzo sostenibile.</dd>
+        <dt>🏗️ MASA</dt>
+        <dd>Se le immobilizzazioni (capannone, macchinari) sono coperte da capitale stabile (no debito a breve).</dd>
+        <dt>📅 DSO (giorni medi di incasso)</dt>
+        <dd>Quanto tempo passa tra fattura e incasso. Un DSO alto = problemi di cassa.</dd>
+        <dt>⚖️ Current Ratio</dt>
+        <dd>Indica se hai abbastanza attivo a breve per pagare i debiti a breve. Sotto 1 = allarme.</dd>
+      </dl>
+      <p style="margin-top:8px"><em>Non li conosci? Nessun problema: ti chiediamo se li conosci e quanto.</em></p>
+    </div>
+  </div>
+
+  <!-- INDICATORE 1: MC% -->
+  <div class="ind-card">
+    <div class="ind-card-hdr">
+      <div class="ind-ico">💰</div>
+      <div><div class="ind-name">Margine di Contribuzione (MC%)</div><div class="ind-formula">MC% = (Ricavi − Costi Variabili) / Ricavi × 100</div></div>
+    </div>
+    <div class="ind-why">Quanto del tuo fatturato rimane dopo aver pagato i costi che variano col venduto (materie prime, provvigioni, energia di processo). Se è basso, qualunque calo del fatturato ti porta in perdita.</div>
+    <div class="ind-knowl"><div class="ind-knowl-lbl">Lo conoscete / lo monitorate?</div><div id="q-ind-mc-knowl"></div></div>
+    <hr class="ind-sep">
+    <div class="ind-val-row">
+      <label>Valore attuale MC% (se lo sai)</label>
+      <input type="number" id="ind-mc-val" min="0" max="100" step="0.1" placeholder="es. 38" oninput="D.indicatori.mc_valore=+this.value;updateSemaforo('mc');autoSave()">
+      <span class="unit">%</span>
+    </div>
+    <div id="sem-mc" class="semaforo sem-neutral"><span class="sem-dot"></span><span>Inserisci il valore</span></div>
+    <div class="ind-soglie"><span class="sg" style="color:var(--err)">■ &lt;20%</span> Critico · <span class="sg" style="color:var(--warn)">■ 20–40%</span> Attenzione · <span class="sg" style="color:var(--ok)">■ &gt;40%</span> Adeguato</div>
+  </div>
+
+  <!-- INDICATORE 2: MASA -->
+  <div class="ind-card">
+    <div class="ind-card-hdr">
+      <div class="ind-ico">🏗️</div>
+      <div><div class="ind-name">MASA — Margine di Struttura Allargato</div><div class="ind-formula">MASA = (Patrimonio Netto + Passività Consolidate) − Attivo Immobilizzato</div></div>
+    </div>
+    <div class="ind-why">Se le tue immobilizzazioni (capannone, macchinari, software) sono coperte da fonti stabili (capitale + mutui a lungo). MASA negativo = parte del capannone è finanziato con debiti a breve = segnale di allarme.</div>
+    <div class="ind-knowl"><div class="ind-knowl-lbl">Lo conoscete?</div><div id="q-ind-masa-knowl"></div></div>
+    <hr class="ind-sep">
+    <div class="ind-val-row">
+      <label>Stato MASA (se lo sai)</label>
+      <select id="ind-masa-stato" onchange="D.indicatori.masa_stato=this.value;updateSemaforo('masa');autoSave()">
+        <option value="">Seleziona...</option>
+        <option value="positivo">MASA Positivo (ok)</option>
+        <option value="nullo">MASA circa Zero (limite)</option>
+        <option value="negativo">MASA Negativo (allarme)</option>
+        <option value="nd">Non lo sappiamo</option>
+      </select>
+    </div>
+    <div id="sem-masa" class="semaforo sem-neutral"><span class="sem-dot"></span><span>Seleziona il valore</span></div>
+  </div>
+
+  <!-- INDICATORE 3: DSO -->
+  <div class="ind-card">
+    <div class="ind-card-hdr">
+      <div class="ind-ico">📅</div>
+      <div><div class="ind-name">DSO — Giorni medi di incasso</div><div class="ind-formula">DSO = (Crediti Commerciali / Ricavi) × 365</div></div>
+    </div>
+    <div class="ind-why">Quanto tempo passa in media dall'emissione di una fattura al suo incasso. Più alto = peggio per la cassa. Se i tuoi clienti pagano a 90gg ma tu paghi i fornitori a 30gg, hai 60gg di buco da finanziare.</div>
+    <div class="ind-knowl"><div class="ind-knowl-lbl">Lo conoscete?</div><div id="q-ind-dso-knowl"></div></div>
+    <hr class="ind-sep">
+    <div class="ind-val-row">
+      <label>Giorni medi di incasso (se lo sai)</label>
+      <input type="number" id="ind-dso-val" min="0" max="365" step="1" placeholder="es. 75" oninput="D.indicatori.dso_valore=+this.value;updateSemaforo('dso');autoSave()">
+      <span class="unit">giorni</span>
+    </div>
+    <div id="sem-dso" class="semaforo sem-neutral"><span class="sem-dot"></span><span>Inserisci il valore</span></div>
+    <div class="ind-soglie"><span class="sg" style="color:var(--ok)">■ &lt;60gg</span> Buono · <span class="sg" style="color:var(--warn)">■ 60–90gg</span> Attenzione · <span class="sg" style="color:var(--err)">■ &gt;90gg</span> Critico</div>
+  </div>
+
+  <!-- INDICATORE 4: Current Ratio -->
+  <div class="ind-card">
+    <div class="ind-card-hdr">
+      <div class="ind-ico">⚖️</div>
+      <div><div class="ind-name">Current Ratio — Liquidità Corrente</div><div class="ind-formula">CR = Attivo Corrente / Passivo Corrente</div></div>
+    </div>
+    <div class="ind-why">Se hai abbastanza risorse a breve (cassa + crediti + magazzino) per coprire i debiti a breve (fornitori, F24, banca breve termine). Sotto 1 = i debiti superano l'attivo a breve = allarme di continuità.</div>
+    <div class="ind-knowl"><div class="ind-knowl-lbl">Lo conoscete?</div><div id="q-ind-cr-knowl"></div></div>
+    <hr class="ind-sep">
+    <div class="ind-val-row">
+      <label>Valore Current Ratio (se lo sai)</label>
+      <input type="number" id="ind-cr-val" min="0" max="10" step="0.01" placeholder="es. 1.35" oninput="D.indicatori.cr_valore=+this.value;updateSemaforo('cr');autoSave()">
+      <span class="unit">x</span>
+    </div>
+    <div id="sem-cr" class="semaforo sem-neutral"><span class="sem-dot"></span><span>Inserisci il valore</span></div>
+    <div class="ind-soglie"><span class="sg" style="color:var(--err)">■ &lt;1</span> Critico · <span class="sg" style="color:var(--warn)">■ 1–1.5</span> Attenzione · <span class="sg" style="color:var(--ok)">■ &gt;1.5</span> Adeguato</div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s7')">← Indietro</button>
+    <button class="btn btn-p" onclick="next('s8','s9')">Sezione successiva →</button>
+  </div>
+</div>
+
+<!-- S9: SEGNALI CCII -->
+<div class="screen" id="screen-s9">
+  <div class="sec-hdr">
+    <div class="sec-tag">Sezione 9 di 9 — OBBLIGATORIO PER LEGGE</div>
+    <div class="sec-title">Segnali di crisi — Art. 3 c.4 CCII</div>
+    <div class="sec-desc">4 segnali tipizzati che la legge richiede di monitorare anche per micro imprese.</div>
+  </div>
+
+  <div class="card" style="border-left:4px solid #dc2626">
+    <div style="background:#fef2f2;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:#991b1b">
+      🚨 <strong>Importante:</strong> questi 4 segnali sono richiesti dall'art. 3 c.4 del Codice della Crisi a <strong>tutte</strong> le imprese, anche micro. Se vengono superati, scattano obblighi di intervento.
+    </div>
+    <div id="q-s9-signals"></div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-o" onclick="goTo('s8')">← Indietro</button>
+    <button class="btn btn-send" onclick="inviaAssessment()">📤 Invia al consulente BDZ</button>
+  </div>
+</div>
+
+<!-- THANK YOU -->
+<div id="screen-thanks">
+  <div class="thanks-card">
+    <div class="thanks-ico">✅</div>
+    <div class="thanks-title">Grazie! Assessment inviato.</div>
+    <div class="thanks-sub">Il tuo consulente Studio BDZ ha ricevuto il questionario MINI e ti contatterà per pianificare l'analisi.</div>
+    <div class="thanks-code">
+      <div class="thanks-code-lbl">Il tuo codice cliente</div>
+      <div class="thanks-code-val" id="thanks-code">—</div>
+      <div style="font-size:11px;color:var(--g500);margin-top:6px">Conserva questo codice per eventuali integrazioni future</div>
+    </div>
+    <div style="margin-top:20px;font-size:13px;color:var(--g500)">Studio Associato Basso De Bortoli Zambelli<br>Viale Palladio 42 · 37138 Verona · Tel. 045 577694</div>
+  </div>
+</div>
+
+<div id="send-overlay">
+  <div class="send-spinner"></div>
+  <div class="send-lbl">Invio in corso...</div>
+</div>
+<div id="toast"></div>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzJlExj0V_A5sByQz_aXlVKEaYtrsY10skxtfhkMD5P9tzLYvASLK6XnRcLugqz3_7e/exec';
+
+// ============================================================
+// DOMANDE MINI (sottoinsieme del Standard, stessi ID)
+// ============================================================
+const Q_S2 = [
+  {id:'s2_org_1',  txt:'Esiste un organigramma anche informale (anche scritto a mano o un\'email) che indica chi fa cosa?', opts:['No, ognuno fa quello che capita','Esiste ma solo verbale, non scritto','Sì, esiste una versione scritta','Sì, scritta e aggiornata di recente']},
+  {id:'s2_proc_1', txt:'Quando il titolare è assente per più giorni, qualcuno può prendere decisioni operative al posto suo?', opts:['No, si blocca tutto','Solo per cose minori','Sì, una persona di fiducia anche senza ruolo formale','Sì, c\'è un sostituto formalizzato']},
+  {id:'s2_proc_3', txt:'Esistono procedure scritte (anche brevi) per le attività più critiche (es. emissione fatture, gestione ordini, pagamenti)?', opts:['No, tutto a memoria/abitudine','Per qualcosa, ma molto informalmente','Sì, per le 2-3 attività più importanti','Sì, per la maggior parte delle attività']},
+];
+const Q_S3 = [
+  {id:'s3_ctrl_1', txt:'Fate un budget annuale (anche semplice, anche solo Excel)?', opts:['No, navighiamo a vista','No ma abbiamo previsioni "in testa"','Sì, semplice (poche voci) all\'inizio dell\'anno','Sì, dettagliato e rivisto periodicamente']},
+  {id:'s3_ctrl_2', txt:'Riuscite a prevedere quanti soldi avrete in cassa nei prossimi 3 mesi?', opts:['No','Approssimativamente','Sì, abbastanza precisamente','Sì, con previsionale strutturato 12 mesi']},
+  {id:'s3_rep_1',  txt:'Ricevete report periodici dal commercialista (situazione contabile, bilancio infrannuale)?', opts:['No, solo bilancio annuale','Solo se richiediamo','Sì, semestrali','Sì, almeno trimestrali']},
+];
+const Q_S4 = [
+  {id:'s4_base_4', txt:'Come inviate fatture e documenti contabili al commercialista?', opts:['Cartaceo / fisicamente','Email manuali con scansioni','Parzialmente automatico (SDI)','Automatico (SDI + estratti conto bancari)']},
+  {id:'s4_rep_1',  txt:'Ricevete una situazione contabile infrannuale (CE+SP) almeno trimestrale?', opts:['No, solo annuale','Semestrale','Trimestrale base','Trimestrale strutturata con analisi']},
+  {id:'s4_rep_2',  txt:'Sapete in qualunque momento quanto vale il vostro patrimonio netto / capitale proprio?', opts:['No, lo vediamo solo a bilancio','Approssimativamente','Sì, aggiornato semestralmente','Sì, aggiornato mensilmente']},
+];
+const Q_S5 = [
+  {id:'s5_str_1', txt:'Avete pensato e definito Vision e Mission, anche solo informalmente?', opts:['No','Solo verbalmente','Esiste un documento ma non aggiornato','Documentato, condiviso e aggiornato']},
+  {id:'s5_str_2', txt:'Conoscete i vostri principali concorrenti e cosa fanno meglio/peggio di voi?', opts:['No','In modo molto vago','Sì, abbiamo idee chiare','Sì, anche con analisi documentate']},
+  {id:'s5_str_3', txt:'Avete un piano scritto (anche di una pagina) con obiettivi misurabili e scadenze?', opts:['No, solo idee in testa','Ne abbiamo parlato ma non scritto','Sì, piano semplice','Sì, piano strutturato con KPI e responsabili']},
+  {id:'s5_str_4', txt:'Verificate periodicamente se state raggiungendo gli obiettivi?', opts:['No','Solo a fine anno','Periodicamente, in modo informale','Sì, con riunioni periodiche o dashboard']},
+];
+const Q_S6 = [
+  {id:'s6_cli_1', txt:'Avete mai chiesto direttamente ai dipendenti come si trovano in azienda?', opts:['No, mai','Solo informalmente "in pausa caffè"','Una volta in modo strutturato','Sì, periodicamente con metodo']},
+];
+const Q_S7 = [
+  {id:'s7_esg_4', txt:'I vostri clienti, banche o fornitori vi chiedono dati su sostenibilità (ambiente, sociale, governance)?', opts:['No, mai','Marginalmente, qualche cliente','Sì, sempre più spesso','Sì, è già un requisito esplicito']},
+];
+
+const IND_KNOWL_OPTS = [
+  'Non lo conosciamo / non lo calcoliamo',
+  'Ne abbiamo sentito parlare ma non lo calcoliamo',
+  'Lo calcoliamo saltuariamente, senza un sistema',
+  'Lo calcoliamo e monitoriamo sistematicamente'
+];
+const IND_KNOWL_IDS = [
+  {id:'ind_mc',   cid:'q-ind-mc-knowl',   key:'mc_conosce'},
+  {id:'ind_masa', cid:'q-ind-masa-knowl', key:'masa_conosce'},
+  {id:'ind_dso',  cid:'q-ind-dso-knowl',  key:'dso_conosce'},
+  {id:'ind_cr',   cid:'q-ind-cr-knowl',   key:'cr_conosce'},
+];
+const SEMAFORO_CFG = {
+  mc:  {fn:v=>v>=40?'green':v>=20?'yellow':'red', labels:{green:'Adeguato (MC ≥ 40%)',yellow:'Attenzione (MC 20–40%)',red:'Critico (MC < 20%)'}},
+  dso: {fn:v=>v<60?'green':v<=90?'yellow':'red',  labels:{green:'Buono (< 60 gg)',yellow:'Attenzione (60–90 gg)',red:'Critico (> 90 gg)'}},
+  cr:  {fn:v=>v>=1.5?'green':v>=1?'yellow':'red', labels:{green:'Adeguato (≥ 1.5)',yellow:'Attenzione (1–1.5)',red:'Critico (< 1)'}},
+};
+const MASA_SEM = {positivo:'green',nullo:'yellow',negativo:'red',nd:'neutral'};
+const MASA_LABELS = {positivo:'MASA Positivo — copertura strutturale ok',nullo:'MASA circa zero — equilibrio da monitorare',negativo:'MASA Negativo — segnale di allarme',nd:'Non disponibile'};
+
+const Q_S9_SIGNALS = [
+  {id:'s9_sig_1', num:'1', txt:'Il sistema rileva eventuali ritardi nel pagamento delle retribuzioni ai dipendenti?', soglia:'Soglia: ritardo ≥ 30 giorni sui debiti retributivi'},
+  {id:'s9_sig_2', num:'2', txt:'Sapete in tempo reale se i debiti scaduti verso fornitori superano quelli non scaduti?', soglia:'Soglia: ≥ 90 giorni con debiti scaduti > non scaduti'},
+  {id:'s9_sig_3', num:'3', txt:'Sono monitorate le esposizioni bancarie? (sconfinamenti, fido superato, ritardi rate)', soglia:'Riferimento: ultimo bilancio approvato'},
+  {id:'s9_sig_4', num:'4', txt:'È monitorata la posizione debitoria verso Agenzia Entrate-Riscossione, INPS, INAIL?', soglia:'Soglie ex art. 25-novies CCII (segnalazioni creditori pubblici qualificati)'},
+];
+
+// ── DATA MODEL ──
+let D = {
+  anagrafica:{}, s2:{}, s3:{}, s4:{}, s5:{}, s6:{}, s7:{}, s9:{},
+  indicatori:{},
+  tipoCliente: 'MINI'    // flag per il GAS
+};
+let codiceCliente = '';
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  buildQuestions('q-s2', Q_S2, 's2');
+  buildQuestions('q-s3', Q_S3, 's3');
+  buildQuestions('q-s4', Q_S4, 's4');
+  buildQuestions('q-s5', Q_S5, 's5');
+  buildQuestions('q-s6', Q_S6, 's6');
+  buildQuestions('q-s7', Q_S7, 's7');
+  buildIndicatoriKnowl();
+  buildCciiSignals();
+  checkDraftAndShowBanner();
+  document.addEventListener('input', e=>{
+    const t=e.target;
+    if(!t.id) return;
+    if(t.id.startsWith('ind-')) t.closest('.ind-val-row')?.classList.remove('missing');
+    if(t.id==='az-nome') t.closest('.fg')?.classList.remove('missing');
+  });
+  document.addEventListener('change', e=>{
+    if(e.target.id==='ind-masa-stato') e.target.closest('.ind-val-row')?.classList.remove('missing');
+  });
+}
+
+function buildQuestions(cid,qs,sec){
+  const c=document.getElementById(cid); if(!c) return;
+  c.innerHTML=qs.map((q,qi)=>`
+    <div class="level-q" id="lq-${q.id}">
+      <div class="level-q-num">Domanda ${qi+1}</div>
+      <div class="level-q-txt">${q.txt}</div>
+      <div class="level-opts">
+        ${q.opts.map((opt,i)=>`
+          <label class="level-opt" id="lo-${q.id}-${i}" onclick="setAnswer('${sec}','${q.id}',${i})">
+            <input type="radio" name="${q.id}" value="${i}">
+            <div class="lo-badge">${i}</div>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+function setAnswer(sec,qid,val){
+  D[sec][qid]=val;
+  [0,1,2,3].forEach(i=>{ const el=document.getElementById(`lo-${qid}-${i}`); if(el){ el.className='level-opt'; if(i===val) el.classList.add(`sel-${i}`); } });
+  const lq=document.getElementById('lq-'+qid);
+  if(lq){ lq.classList.add('answered'); lq.classList.remove('missing'); }
+  autoSave();
+}
+
+function buildIndicatoriKnowl(){
+  IND_KNOWL_IDS.forEach(({id,cid,key})=>{
+    const c=document.getElementById(cid); if(!c) return;
+    c.innerHTML=`<div class="level-opts">${IND_KNOWL_OPTS.map((opt,i)=>`
+      <label class="level-opt" id="lo-${id}-${i}" onclick="setIndKnowl('${key}','${id}',${i})">
+        <input type="radio" name="${id}" value="${i}">
+        <div class="lo-badge">${i}</div>
+        <span>${opt}</span>
+      </label>`).join('')}</div>`;
+  });
+}
+function setIndKnowl(key,id,val){
+  D.indicatori[key]=val;
+  [0,1,2,3].forEach(i=>{ const el=document.getElementById(`lo-${id}-${i}`); if(el){ el.className='level-opt'; if(i===val) el.classList.add(`sel-${i}`); } });
+  const anyLabel=document.getElementById(`lo-${id}-0`);
+  const card=anyLabel?.closest('.ind-card');
+  if(card) card.classList.remove('missing');
+  autoSave();
+}
+
+function buildCciiSignals(){
+  const c = document.getElementById('q-s9-signals');
+  if(!c) return;
+  c.innerHTML = Q_S9_SIGNALS.map(q=>`
+    <div class="ccii-signal" id="ccii-${q.id}">
+      <div class="ccii-num">#${q.num}</div>
+      <div class="ccii-info">
+        <div class="ccii-q">${q.txt}</div>
+        <div class="ccii-soglia">${q.soglia}</div>
+        <div class="ccii-opts">
+          <button class="ccii-opt" id="cco-${q.id}-0" onclick="setCciiSignal('${q.id}',0)">❌ No / non rilevato</button>
+          <button class="ccii-opt" id="cco-${q.id}-1" onclick="setCciiSignal('${q.id}',1)">⚠️ Parziale</button>
+          <button class="ccii-opt" id="cco-${q.id}-2" onclick="setCciiSignal('${q.id}',2)">✅ Sì, rilevato</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function setCciiSignal(qid, val){
+  if(!D.s9) D.s9 = {};
+  D.s9[qid] = val;
+  [0,1,2].forEach(i=>{
+    const el = document.getElementById(`cco-${qid}-${i}`);
+    if(el){ el.className = 'ccii-opt'; if(i===val) el.classList.add(i===0?'sel-yes':i===1?'sel-partial':'sel-no'); }
+  });
+  const wrap = document.getElementById(`ccii-${qid}`);
+  if(wrap){ wrap.className = 'ccii-signal '+(val===0?'act-yes':val===1?'act-partial':'act-no'); }
+  autoSave();
+}
+
+// ============================================================
+// SEMAFORO
+// ============================================================
+function updateSemaforo(ind){
+  if(ind==='masa'){
+    const val=D.indicatori.masa_stato;
+    const col=MASA_SEM[val]||'neutral';
+    const lbl=MASA_LABELS[val]||'Seleziona il valore';
+    setSem('sem-masa',col,lbl);
+    return;
+  }
+  const cfg=SEMAFORO_CFG[ind]; if(!cfg) return;
+  const inputId='ind-'+ind+'-val';
+  const rawVal=document.getElementById(inputId)?.value;
+  if(rawVal===''||rawVal===null||rawVal===undefined){ setSem('sem-'+ind,'neutral','Inserisci il valore'); return; }
+  const v=parseFloat(rawVal);
+  if(isNaN(v)){ setSem('sem-'+ind,'neutral','Valore non valido'); return; }
+  const col=cfg.fn(v);
+  setSem('sem-'+ind,col,cfg.labels[col]);
+}
+function setSem(semId,col,txt){
+  const el=document.getElementById(semId); if(!el) return;
+  el.className='semaforo sem-'+col;
+  const span=el.querySelector('span:last-child'); if(span) span.textContent=txt;
+}
+
+// ============================================================
+// VALIDAZIONE
+// ============================================================
+function validateSection(secId){
+  const missing = [];
+  let firstScrollId = null;
+  if(secId==='s1'){
+    if(!D.anagrafica.nome || !D.anagrafica.nome.trim()){
+      missing.push({domId:'az-nome',scrollId:'az-nome'});
+      if(!firstScrollId) firstScrollId='az-nome';
+    }
+  } else if(['s2','s3','s4','s5','s6','s7'].includes(secId)){
+    const Q_MAP = {s2:Q_S2,s3:Q_S3,s4:Q_S4,s5:Q_S5,s6:Q_S6,s7:Q_S7};
+    (Q_MAP[secId]||[]).forEach(q=>{
+      if(D[secId][q.id]===undefined){
+        missing.push({domId:'lq-'+q.id,scrollId:'lq-'+q.id});
+        if(!firstScrollId) firstScrollId='lq-'+q.id;
+      }
+    });
+  } else if(secId==='s8'){
+    const items=[
+      {key:'mc_conosce',valKey:'mc_valore',valId:'ind-mc-val',id:'ind_mc'},
+      {key:'masa_conosce',valKey:'masa_stato',valId:'ind-masa-stato',id:'ind_masa'},
+      {key:'dso_conosce',valKey:'dso_valore',valId:'ind-dso-val',id:'ind_dso'},
+      {key:'cr_conosce',valKey:'cr_valore',valId:'ind-cr-val',id:'ind_cr'},
+    ];
+    items.forEach(it=>{
+      if(D.indicatori[it.key]===undefined){
+        const lbl = document.getElementById(`lo-${it.id}-0`);
+        const card = lbl?.closest('.ind-card');
+        if(card && !card.id) card.id='_card_'+it.key;
+        const cardId = card?.id || it.valId;
+        missing.push({domId:cardId,scrollId:cardId,isCard:true});
+        if(!firstScrollId) firstScrollId=cardId;
+      } else if(D.indicatori[it.key]>=2 && (D.indicatori[it.valKey]===undefined||D.indicatori[it.valKey]===null||D.indicatori[it.valKey]==='')){
+        missing.push({domId:it.valId,scrollId:it.valId});
+      }
+    });
+  } else if(secId==='s9'){
+    Q_S9_SIGNALS.forEach(q=>{
+      if(D.s9[q.id]===undefined){
+        missing.push({domId:'ccii-'+q.id,scrollId:'ccii-'+q.id});
+        if(!firstScrollId) firstScrollId='ccii-'+q.id;
+      }
+    });
+  }
+  return { valid: missing.length===0, missing, firstScrollId };
+}
+function highlightMissing(missing){
+  document.querySelectorAll('.missing').forEach(el=>el.classList.remove('missing'));
+  missing.forEach(m=>{
+    const el = document.getElementById(m.domId); if(!el) return;
+    if(m.isCard) el.classList.add('missing');
+    else if(el.classList.contains('level-q')) el.classList.add('missing');
+    else if(el.id?.startsWith('ind-')) el.closest('.ind-val-row')?.classList.add('missing');
+    else if(el.id==='az-nome') el.closest('.fg')?.classList.add('missing');
+    else el.classList.add('missing');
+  });
+}
+
+// ============================================================
+// NAVIGAZIONE
+// ============================================================
+function startSurvey(){
+  const inp=document.getElementById('codice-input').value.trim().toUpperCase();
+  codiceCliente=inp||generaCodice();
+  document.getElementById('screen-intro').style.display='none';
+  document.getElementById('progress-wrap').style.display='block';
+  goTo('s1');
+}
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-s'+id.replace('s',''))?.classList.add('active');
+  updateProgress(id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(current,nextId){
+  const v = validateSection(current);
+  if(!v.valid){
+    highlightMissing(v.missing);
+    toast(`⚠️ ${v.missing.length} risposta/e mancanti in questa sezione`,'err');
+    if(v.firstScrollId){
+      const el = document.getElementById(v.firstScrollId);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    return;
+  }
+  goTo(nextId);
+}
+function updateProgress(id){
+  const steps=['s1','s2','s3','s4','s5','s6','s7','s8','s9','send'];
+  const idx=steps.indexOf(id);
+  const pct=Math.round((idx/(steps.length-1))*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('hdr-step').textContent=`Sezione ${idx+1} di 9`;
+  steps.forEach((s,i)=>{ const el=document.getElementById('ps-'+s); if(!el) return; el.className='ps'+(i<idx?' done':i===idx?' active':''); });
+}
+
+// ============================================================
+// INVIO
+// ============================================================
+async function inviaAssessment(){
+  const sections = ['s1','s2','s3','s4','s5','s6','s7','s8','s9'];
+  let firstFailingSec = null, totalMissing = 0, allMissing = [];
+  for(const sec of sections){
+    const v = validateSection(sec);
+    if(!v.valid){
+      totalMissing += v.missing.length;
+      allMissing = allMissing.concat(v.missing);
+      if(!firstFailingSec) firstFailingSec = sec;
+    }
+  }
+  if(totalMissing > 0){
+    highlightMissing(allMissing);
+    toast(`⚠️ ${totalMissing} risposta/e mancante/i. Vai alla sezione ${firstFailingSec.toUpperCase()}.`,'err');
+    goTo(firstFailingSec);
+    setTimeout(()=>{
+      const v2 = validateSection(firstFailingSec);
+      if(v2.firstScrollId){
+        const el = document.getElementById(v2.firstScrollId);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }, 300);
+    return;
+  }
+  document.getElementById('send-overlay').style.display='flex';
+  const payload={ codiceCliente, tipoCliente:'MINI', data:{...D, anagrafica:{...D.anagrafica}, indicatori:{...D.indicatori}} };
+  try{
+    await fetch(GAS_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});
+    document.getElementById('send-overlay').style.display='none';
+    localStorage.removeItem('bdz_survey_mini_draft');
+    mostraThankYou();
+  }catch(err){
+    document.getElementById('send-overlay').style.display='none';
+    fallbackDownload();
+  }
+}
+function mostraThankYou(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('progress-wrap').style.display='none';
+  document.getElementById('screen-thanks').style.display='block';
+  document.getElementById('thanks-code').textContent=codiceCliente;
+  document.getElementById('hdr-step').textContent='Completato ✓';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function fallbackDownload(){
+  const blob=new Blob([JSON.stringify({codiceCliente,tipoCliente:'MINI',data:D},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`assessment_MINI_${D.anagrafica.nome||'bdz'}_${codiceCliente}.json`;
+  a.click();
+  toast('⚠️ Invio automatico non disponibile — file JSON scaricato. Inviarlo al consulente.','info');
+  setTimeout(mostraThankYou,2000);
+}
+function generaCodice(){
+  const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return 'M'+Array.from({length:7},()=>c[Math.floor(Math.random()*c.length)]).join('');
+}
+
+// ============================================================
+// AUTO-SAVE & DRAFT BANNER
+// ============================================================
+function autoSave(){
+  try{ localStorage.setItem('bdz_survey_mini_draft',JSON.stringify({codiceCliente,D,savedAt:new Date().toISOString()})); }catch(e){}
+}
+function checkDraftAndShowBanner(){
+  try{
+    const s = localStorage.getItem('bdz_survey_mini_draft');
+    if(!s) return;
+    const saved = JSON.parse(s);
+    const nome = saved?.D?.anagrafica?.nome;
+    if(!nome) { localStorage.removeItem('bdz_survey_mini_draft'); return; }
+    const banner = document.getElementById('draft-banner');
+    const info = document.getElementById('draft-banner-info');
+    if(!banner || !info) return;
+    const dateStr = saved.savedAt ? new Date(saved.savedAt).toLocaleString('it-IT', {dateStyle:'short',timeStyle:'short'}) : 'data sconosciuta';
+    const codStr = saved.codiceCliente ? ` (codice <strong>${saved.codiceCliente}</strong>)` : '';
+    info.innerHTML = `Compilazione MINI in corso per <strong>${nome}</strong>${codStr}, salvata l'ultima volta il <strong>${dateStr}</strong>.<br>Se sei un cliente diverso, clicca "Inizia nuovo".`;
+    banner.style.display = 'block';
+  } catch(e){ localStorage.removeItem('bdz_survey_mini_draft'); }
+}
+function continueDraft(){
+  try{
+    const s=localStorage.getItem('bdz_survey_mini_draft'); if(!s) return;
+    const saved=JSON.parse(s);
+    if(saved.D) D=saved.D;
+    if(saved.codiceCliente) codiceCliente=saved.codiceCliente;
+    const a=D.anagrafica||{};
+    ['nome','email','ateco1'].forEach(k=>{ if(a[k]) document.getElementById('az-'+k).value=a[k]; });
+    if(a.formaGiuridica) document.getElementById('az-forma').value=a.formaGiuridica;
+    if(a.fatturatoRange) document.getElementById('az-fatturato').value=a.fatturatoRange;
+    if(a.numDipendenti) document.getElementById('az-dipendenti').value=a.numDipendenti;
+    if(a.contabilita) document.getElementById('az-contabilita').value=a.contabilita;
+    ['s2','s3','s4','s5','s6','s7'].forEach(sec=>Object.entries(D[sec]||{}).forEach(([qid,val])=>setAnswer(sec,qid,val)));
+    Q_S9_SIGNALS.forEach(q=>{ if(D.s9[q.id]!==undefined) setCciiSignal(q.id,D.s9[q.id]); });
+    IND_KNOWL_IDS.forEach(({id,key})=>{ if(D.indicatori[key]!==undefined) setIndKnowl(key,id,D.indicatori[key]); });
+    const ind=D.indicatori||{};
+    if(ind.mc_valore!==undefined){ document.getElementById('ind-mc-val').value=ind.mc_valore; updateSemaforo('mc'); }
+    if(ind.masa_stato){ document.getElementById('ind-masa-stato').value=ind.masa_stato; updateSemaforo('masa'); }
+    if(ind.dso_valore!==undefined){ document.getElementById('ind-dso-val').value=ind.dso_valore; updateSemaforo('dso'); }
+    if(ind.cr_valore!==undefined){ document.getElementById('ind-cr-val').value=ind.cr_valore; updateSemaforo('cr'); }
+  }catch(e){}
+  document.getElementById('draft-banner').style.display='none';
+  toast('✅ Bozza caricata. Clicca "Inizia il questionario" per continuare.','ok');
+}
+function discardDraft(){
+  if(!confirm('Cancellare la bozza esistente? Non è reversibile.')) return;
+  localStorage.removeItem('bdz_survey_mini_draft');
+  D = { anagrafica:{}, s2:{}, s3:{}, s4:{}, s5:{}, s6:{}, s7:{}, s9:{}, indicatori:{}, tipoCliente:'MINI' };
+  codiceCliente='';
+  document.querySelectorAll('input,textarea').forEach(el=>el.value='');
+  document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+  document.querySelectorAll('.level-opt').forEach(el=>el.className='level-opt');
+  document.querySelectorAll('.level-q').forEach(el=>{ el.classList.remove('answered','missing'); });
+  document.querySelectorAll('.ccii-opt').forEach(el=>el.className='ccii-opt');
+  document.querySelectorAll('.ccii-signal').forEach(el=>el.className='ccii-signal');
+  document.querySelectorAll('.ind-card,.ind-val-row,.fg').forEach(el=>el.classList.remove('missing'));
+  document.querySelectorAll('.semaforo').forEach(el=>{
+    el.className='semaforo sem-neutral';
+    const span=el.querySelector('span:last-child'); if(span) span.textContent='Inserisci il valore';
+  });
+  document.getElementById('draft-banner').style.display='none';
+  toast('🆕 Bozza cancellata. Inizia da zero.','info');
+}
+
+function toast(msg,type='info'){
+  const d=document.createElement('div');
+  d.className=`toast-msg toast-${type}`;
+  d.textContent=msg;
+  document.getElementById('toast').appendChild(d);
+  setTimeout(()=>d.remove(),3500);
+}
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
