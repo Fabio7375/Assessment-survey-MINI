@@ -783,9 +783,9 @@ function buildCciiSignals(){
         <div class="ccii-q">${q.txt}</div>
         <div class="ccii-soglia">${q.soglia}</div>
         <div class="ccii-opts">
-          <button class="ccii-opt" id="cco-${q.id}-0" onclick="setCciiSignal('${q.id}',0)">❌ No / non rilevato</button>
-          <button class="ccii-opt" id="cco-${q.id}-1" onclick="setCciiSignal('${q.id}',1)">⚠️ Parziale</button>
-          <button class="ccii-opt" id="cco-${q.id}-2" onclick="setCciiSignal('${q.id}',2)">✅ Sì, rilevato</button>
+          <button class="ccii-opt" id="cco-${q.id}-0" onclick="setCciiSignal('${q.id}',0)">❌ Non ho strumenti per monitorarlo</button>
+          <button class="ccii-opt" id="cco-${q.id}-1" onclick="setCciiSignal('${q.id}',1)">⚠️ Ho gli strumenti, ma la soglia risulta superata</button>
+          <button class="ccii-opt" id="cco-${q.id}-2" onclick="setCciiSignal('${q.id}',2)">✅ Ho gli strumenti e la soglia non è superata</button>
         </div>
       </div>
     </div>
